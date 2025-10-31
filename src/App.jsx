@@ -1,30 +1,38 @@
+import { useState } from "react";
 import "./App.css";
 import Banner from "./Components/Banner/Banner";
 import CustomerTickets from "./Components/CustomerTickets/CustomerTickets";
 import Navbar from "./Components/Navbar/Navbar";
 import Resolved from "./Components/Resolved/Resolved";
 import Task from "./Components/Task/Task";
+import { ToastContainer } from "react-toastify";
 
-const fetchUser = fetch("/Card.json").then(res => res.json());
+const fetchUser = fetch("/Card.json").then((res) => res.json());
 
 function App() {
+  const [cardClick, setCardClick] = useState([]);
   return (
     <>
       <div>
         <Navbar></Navbar>
-        <Banner></Banner>
+        <Banner cardClick={cardClick}></Banner>
         <div className="bg-gray-100">
-          <div className="max-w-[1440px] mx-auto flex bg-gray-100  gap-8">
-            <div className="sm:flex-1 lg:flex-2 border-2 border-red-400 h-full">
-              <CustomerTickets fetchUser={fetchUser}></CustomerTickets>
+          <div className="max-w-[1440px] mx-auto lg:flex bg-gray-100  gap-8">
+            <div className="lg:flex-2 border-2 border-red-400 h-full">
+              <CustomerTickets
+                fetchUser={fetchUser}
+                cardClick={cardClick}
+                setCardClick={setCardClick}
+              ></CustomerTickets>
             </div>
             <div className="lg:flex-1 border-2 border-red-400 h-full">
-              <Task></Task>
+              <Task cardClick={cardClick}></Task>
               <Resolved></Resolved>
             </div>
           </div>
         </div>
       </div>
+      <ToastContainer />
     </>
   );
 }

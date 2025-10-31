@@ -1,7 +1,7 @@
 import React from "react";
 import BannerImg from "../../assets/vector1.png";
 
-const Banner = () => {
+const Banner = ({cardClick}) => {
   return (
     <div className="bg-[rgba(245,245,245,1)] p-20">
       <div className="max-w-[1440px] mx-auto  flex justify-between items-center w-full gap-6">
@@ -18,7 +18,7 @@ const Banner = () => {
               In-Progress
             </p>
             <h1 className="tracking-[-0.02em] text-[rgba(255,255,255,1)] font-inter text-[60px] font-semibold text-center">
-              0
+              {cardClick.length}
             </h1>
           </div>
           <div>

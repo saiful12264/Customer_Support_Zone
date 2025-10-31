@@ -2,15 +2,23 @@ import React, { useState } from "react";
 import greenImg from "../../assets/Green.png";
 import yellowImg from "../../assets/Yello.png";
 import calendarImg from "../../assets/calender.png";
+import { toast } from "react-toastify";
 
-const CustomerTiCard = ({ Card }) => {
+const CustomerTiCard = ({ Card, cardClick, setCardClick }) => {
+  const visitHanddle = () => {
+    const newArray = [...cardClick, Card];
+    setCardClick(newArray);
+    toast("In Progress!!");
+  };
   const { id, title, description, customer, priority, status, createdAt } =
     Card;
   const [isStatus, setIsStatus] = useState(status === "Open");
 
- 
   return (
-    <div className="rounded-md shadow-md bg-white p-4">
+    <div
+      onClick={visitHanddle}
+      className="rounded-md shadow-md bg-white p-4 hover:cursor-pointer"
+    >
       <div className="flex justify-between items-center mb-3">
         <h1 className="text-[rgba(0,25,49,1)] font-inter text-[18px] font-medium  ">
           {title}
@@ -21,7 +29,7 @@ const CustomerTiCard = ({ Card }) => {
             isStatus ? "bg-[rgba(185,248,207,1)]" : "bg-yellow-100"
           }`}
         >
-          <img src={isStatus? greenImg : yellowImg} alt="" />
+          <img src={isStatus ? greenImg : yellowImg} alt="" />
           <p className=" text-center text-[rgba(11,94,6,1)] font-inter text-[16px] font-medium ">
             {status}
           </p>

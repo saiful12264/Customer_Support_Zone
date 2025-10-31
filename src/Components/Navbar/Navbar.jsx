@@ -38,7 +38,7 @@ const Navbar = () => {
               {/* Dropdown Menu */}
               <ul
                 tabIndex={0}
-                className="menu menu-sm dropdown-content bg-white rounded-xl z-[1] mt-3 w-52 p-2 shadow-md right-0"
+                className="menu menu-sm dropdown-content bg-white rounded-xl z-1 mt-3 w-52 p-2 shadow-md right-0"
               >
                 <li>
                   <a className="text-[rgba(0,0,0,.9)] font-inter text-[16px] font-normal">
@@ -79,7 +79,7 @@ const Navbar = () => {
             </div>
           </div>
 
-          <div className="destop sm:hidden lg:flex">
+          <div className="desktop sm:hidden lg:block ">
             <div className="flex items-center gap-8">
               <a
                 className="text-[rgba(0,0,0,.9)] font-inter text-[16px] font-normal "

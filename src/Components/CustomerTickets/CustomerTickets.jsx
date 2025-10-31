@@ -1,9 +1,8 @@
 import React, { use } from 'react';
 import CustomerTiCard from '../CustomerTiCard/CustomerTiCard';
 
-const CustomerTickets = ({fetchUser}) => {
+const CustomerTickets = ({fetchUser,cardClick,setCardClick}) => {
        const cardPromise = use(fetchUser);
-       console.log(cardPromise);
     return (
         
         <div className='bg-[rgba(245,245,245,1)]'>
@@ -18,7 +17,7 @@ const CustomerTickets = ({fetchUser}) => {
 
          <div className='grid lg:grid-cols-2 max-w-[1440px] mx-auto gap-4'>
             {
-                cardPromise.map((Card,index)=><CustomerTiCard Card = {Card} key={index}></CustomerTiCard> )
+                cardPromise.map((Card,index)=><CustomerTiCard Card = {Card} cardClick={cardClick} setCardClick ={setCardClick} key={index}></CustomerTiCard> )
             }
             
          </div>
