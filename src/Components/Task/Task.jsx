@@ -1,7 +1,6 @@
-import React from "react";
 import TaskCard from "../TaskCard/TaskCard";
 
-const Task = ({ cardClick }) => {
+const Task = ({ cardClick, setCardClick, completed, setCompleted }) => {
   return (
     <div className="bg-gray-100">
       <h1 className="text-[rgba(52,72,90,1)] font-inter text-[24px] font-semibold mb-5">
@@ -9,7 +8,14 @@ const Task = ({ cardClick }) => {
       </h1>
       {cardClick.length ? (
         cardClick.map((element, index) => (
-          <TaskCard element={element} key={index}></TaskCard>
+          <TaskCard
+            element={element}
+            completed={completed}
+            setCompleted={setCompleted}
+            cardClick = {cardClick}
+            setCardClick={setCardClick}
+            key={index}
+          ></TaskCard>
         ))
       ) : (
         <p className="text-[rgba(98,115,130,1)] font-inter text-[16px] font-normal">

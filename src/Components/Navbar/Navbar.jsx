@@ -79,7 +79,7 @@ const Navbar = () => {
             </div>
           </div>
 
-          <div className="desktop sm:hidden lg:block ">
+          <div className="desktop hidden lg:block! ">
             <div className="flex items-center gap-8">
               <a
                 className="text-[rgba(0,0,0,.9)] font-inter text-[16px] font-normal "
