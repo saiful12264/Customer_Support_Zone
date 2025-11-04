@@ -1,6 +1,6 @@
 import TaskCard from "../TaskCard/TaskCard";
 
-const Task = ({ cardClick, setCardClick, completed, setCompleted }) => {
+const Task = ({ cardClick, setCardClick, completed, setCompleted ,cardPromise ,setCardPromise}) => {
   return (
     <div className="bg-gray-100">
       <h1 className="text-[rgba(52,72,90,1)] font-inter text-[24px] font-semibold mb-5">
@@ -14,6 +14,8 @@ const Task = ({ cardClick, setCardClick, completed, setCompleted }) => {
             setCompleted={setCompleted}
             cardClick = {cardClick}
             setCardClick={setCardClick}
+            cardPromise = {cardPromise}
+            setCardPromise = {setCardPromise}
             key={index}
           ></TaskCard>
         ))

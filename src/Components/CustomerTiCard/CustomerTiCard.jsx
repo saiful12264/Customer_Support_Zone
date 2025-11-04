@@ -4,11 +4,12 @@ import yellowImg from "../../assets/Yello.png";
 import calendarImg from "../../assets/calender.png";
 import { toast } from "react-toastify";
 
-const CustomerTiCard = ({ Card, cardClick, setCardClick }) => {
+const CustomerTiCard = ({ Card, cardClick, setCardClick , completed}) => {
   const visitHanddle = () => {
     const newArray = [...cardClick, Card];
     setCardClick(newArray);
     toast("In Progress!!");
+
   };
   const { id, title, description, customer, priority, status, createdAt } =
     Card;
