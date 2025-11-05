@@ -6,6 +6,7 @@ import Navbar from "./Components/Navbar/Navbar";
 import Resolved from "./Components/Resolved/Resolved";
 import Task from "./Components/Task/Task";
 import { ToastContainer } from "react-toastify";
+import Footer from "./Components/Footer/Footer";
 
 const fetchUser = fetch("/Card.json").then((res) => res.json());
 
@@ -22,8 +23,8 @@ function App() {
       <div>
         <Navbar></Navbar>
         <Banner cardClick={cardClick} resolvedCount = {completed.length}/>
-        <div className="bg-gray-100">
-          <div className="max-w-[1440px] mx-auto lg:flex bg-gray-100  gap-8">
+        <div className="bg-gray-100 pb-20">
+          <div className="max-w-[1440px] mx-auto lg:flex bg-gray-100  gap-8 ">
             <Suspense
               fallback={
                 <span className="loading loading-spinner loading-xl"></span>
@@ -54,6 +55,7 @@ function App() {
             </div>
           </div>
         </div>
+        <Footer></Footer>
       </div>
       <ToastContainer />
     </>
