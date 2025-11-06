@@ -4,9 +4,9 @@ import BannerImg from "../../assets/vector1.png";
 const Banner = ({ cardClick, resolvedCount }) => {
   return (
     <div className="bg-[rgba(245,245,245,1)] p-6 md:p-20">
-      <div className="max-w-[1440px] mx-auto flex flex-row md:flex-col justify-between items-center w-full gap-6">
+      <div className="max-w-[1440px] mx-auto  md:flex justify-between items-center w-full gap-6">
         {/* In-Progress Card */}
-        <div className="relative rounded-lg bg-[linear-gradient(125.07deg,rgba(99,46,227,1),rgba(159,98,242,1)_100%)] flex justify-evenly items-center h-[250px] p-10 flex-1">
+        <div className="relative rounded-lg bg-[linear-gradient(125.07deg,rgba(99,46,227,1),rgba(159,98,242,1)_100%)] flex justify-evenly items-center h-[250px] p-10 flex-1 mb-4 md:mb-0">
           <img
             className="absolute left-0 top-0 opacity-30"
             src={BannerImg}

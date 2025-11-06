@@ -24,13 +24,13 @@ function App() {
         <Navbar></Navbar>
         <Banner cardClick={cardClick} resolvedCount = {completed.length}/>
         <div className="bg-gray-100 pb-20">
-          <div className="max-w-[1440px] mx-auto lg:flex bg-gray-100  gap-8 ">
+          <div className="max-w-[1440px] mx-auto lg:flex bg-gray-100  gap-10 ">
             <Suspense
               fallback={
                 <span className="loading loading-spinner loading-xl"></span>
               }
             >
-              <div className="lg:flex-2 border-2 border-red-400 h-full">
+              <div className="lg:flex-2 h-full">
                 <CustomerTickets
                   fetchUser={fetchUser}
                   cardClick={cardClick}
@@ -41,7 +41,7 @@ function App() {
                 ></CustomerTickets>
               </div>
             </Suspense>
-            <div className="lg:flex-1 border-2 border-red-400 h-full">
+            <div className="lg:flex-1  h-full">
               <Task
                 cardClick={cardClick}
                 setCardClick={setCardClick}
